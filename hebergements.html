@@ -503,7 +503,7 @@ Lodges
 
 
 
-<article class="hotel-card">
+<article class="hotel-card" data-category="hotel">
 
 
 <img src="./images/hotel.jpg"
@@ -588,7 +588,7 @@ Réserver
 
 
 
-<article class="hotel-card">
+<article class="hotel-card" data-category="lodge">
 
 
 <img src="./images/hot.jpg"
@@ -948,15 +948,80 @@ Tous droits réservés.
 
 
 
-<!-- JAVASCRIPT -->
+<script>
 
-<script src="main.js"></script>
-
-<script src="recherche.js"></script>
-
-<script src="modal.js"></script>
+document.addEventListener("DOMContentLoaded", function(){
 
 
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".hotel-card");
+
+
+
+filters.forEach(filter => {
+
+
+filter.addEventListener("click", function(){
+
+
+filters.forEach(btn=>{
+btn.classList.remove("active");
+});
+
+
+this.classList.add("active");
+
+
+
+let choix = this.textContent
+.trim()
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.replace("s","");
+
+
+
+cards.forEach(card=>{
+
+
+let categorie = card.dataset.category
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"");
+
+
+
+if(choix === "tous" || categorie.includes(choix)){
+
+
+card.style.display="block";
+
+
+}
+
+else{
+
+
+card.style.display="none";
+
+
+}
+
+
+
+});
+
+
+});
+
+
+});
+
+
+});
+
+</script>
 
 </body>
 

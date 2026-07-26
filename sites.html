@@ -471,7 +471,7 @@ Faune
 
 
 
-<article class="destination-card">
+<article class="destination-card" data-category="nature">
 
 
 <img src="./images/sindou.png"
@@ -517,7 +517,7 @@ Découvrir
 
 
 
-<article class="destination-card">
+<article class="destination-card" data-category="culture patrimoine">
 
 
 <img src="./images/loropeni.png"
@@ -565,7 +565,7 @@ Découvrir
 
 
 
-<article class="destination-card">
+<article class="destination-card" data-category="faune nature">
 
 
 <img src="./images/reserve.jpg"
@@ -902,8 +902,101 @@ Tous droits réservés.
 
 <script src="modal.js"></script>
 
+<script src="modal.js"></script>
 
 
+<script>
+
+
+document.addEventListener("DOMContentLoaded", function(){
+
+
+const buttons = document.querySelectorAll(".filter");
+
+const cards = document.querySelectorAll(".destination-card");
+
+
+
+buttons.forEach(button => {
+
+
+button.addEventListener("click", function(){
+
+
+
+buttons.forEach(btn=>{
+
+btn.classList.remove("active");
+
+});
+
+
+
+this.classList.add("active");
+
+
+
+let categorie = this.textContent
+.trim()
+.toLowerCase();
+
+
+
+cards.forEach(card=>{
+
+
+
+let categories = card
+.getAttribute("data-category")
+.toLowerCase();
+
+
+
+
+if(categorie === "tous"){
+
+
+card.style.display="block";
+
+
+}
+
+
+
+else if(categories.includes(categorie)){
+
+
+card.style.display="block";
+
+
+}
+
+
+
+else{
+
+
+card.style.display="none";
+
+
+}
+
+
+
+});
+
+
+
+});
+
+
+});
+
+
+});
+
+
+</script>
 </body>
 
 

@@ -1,7 +1,64 @@
 /* =====================================================
         TOURISME BURKINA FASO
-        MAIN JAVASCRIPT
+        MAIN JAVASCRIPT COMPLET
 ===================================================== */
+
+
+
+// ============================================
+// BASE DES SITES TOURISTIQUES
+// ============================================
+
+
+const sitesTouristiques = [
+
+
+{
+nom:"Pics de Sindou",
+region:"Cascades",
+type:"Nature",
+description:"Un paysage rocheux exceptionnel situé près de Banfora."
+},
+
+
+{
+nom:"Cascades de Karfiguéla",
+region:"Cascades",
+type:"Nature",
+description:"Des chutes magnifiques entourées d'une végétation luxuriante."
+},
+
+
+{
+nom:"Ruines de Loropéni",
+region:"Sud-Ouest",
+type:"Patrimoine",
+description:"Un site historique classé au patrimoine mondial de l'UNESCO."
+},
+
+
+{
+nom:"Réserve de Nazinga",
+region:"Centre-Sud",
+type:"Faune",
+description:"Une réserve connue pour ses éléphants et sa biodiversité."
+},
+
+
+{
+nom:"Dômes de Fabédougou",
+region:"Cascades",
+type:"Paysage",
+description:"Des formations rocheuses impressionnantes."
+}
+
+
+];
+
+
+
+
+
 
 
 
@@ -10,25 +67,28 @@
 // ============================================
 
 
-const menuToggle = document.querySelector(".menu-toggle");
+const menuToggle =
+document.querySelector(".menu-toggle");
 
-const navLinks = document.querySelector(".nav-links");
+
+const navLinks =
+document.querySelector(".nav-links");
 
 
 
 if(menuToggle){
 
 
-    menuToggle.addEventListener("click",()=>{
+menuToggle.addEventListener("click",()=>{
 
 
-        navLinks.classList.toggle("active");
+navLinks.classList.toggle("active");
 
 
-        menuToggle.classList.toggle("open");
+menuToggle.classList.toggle("open");
 
 
-    });
+});
 
 
 }
@@ -36,24 +96,21 @@ if(menuToggle){
 
 
 
+const links =
+document.querySelectorAll(".nav-links a");
 
-
-// Fermeture du menu après clic sur un lien
-
-
-const links = document.querySelectorAll(".nav-links a");
 
 
 links.forEach(link=>{
 
 
-    link.addEventListener("click",()=>{
+link.addEventListener("click",()=>{
 
 
-        navLinks.classList.remove("active");
+navLinks.classList.remove("active");
 
 
-    });
+});
 
 
 });
@@ -71,7 +128,8 @@ links.forEach(link=>{
 // ============================================
 
 
-const darkButton = document.querySelector(".dark-mode");
+const darkButton =
+document.querySelector(".dark-mode");
 
 
 
@@ -81,34 +139,35 @@ if(darkButton){
 darkButton.addEventListener("click",()=>{
 
 
-    document.body.classList.toggle("dark");
-
-
-    const icon = darkButton.querySelector("i");
+document.body.classList.toggle("dark");
 
 
 
-    if(document.body.classList.contains("dark")){
+const icon =
+darkButton.querySelector("i");
 
 
-        icon.classList.remove("fa-moon");
+
+if(document.body.classList.contains("dark")){
 
 
-        icon.classList.add("fa-sun");
+icon.classList.remove("fa-moon");
+
+icon.classList.add("fa-sun");
 
 
-    }
-
-    else{
+}
 
 
-        icon.classList.remove("fa-sun");
+else{
 
 
-        icon.classList.add("fa-moon");
+icon.classList.remove("fa-sun");
+
+icon.classList.add("fa-moon");
 
 
-    }
+}
 
 
 
@@ -130,8 +189,8 @@ darkButton.addEventListener("click",()=>{
 // ============================================
 
 
-
-const counters = document.querySelectorAll(".counter");
+const counters =
+document.querySelectorAll(".counter");
 
 
 
@@ -139,56 +198,60 @@ const speed = 200;
 
 
 
-
-
-const startCounter = (counter)=>{
-
-
-    const target = +counter.dataset.target;
-
-
-    let count = 0;
+function startCounter(counter){
 
 
 
-    const update = ()=>{
-
-
-        const increment = target / speed;
-
-
-
-        if(count < target){
-
-
-            count += increment;
-
-
-            counter.innerText =
-            Math.ceil(count);
+const target =
++counter.dataset.target;
 
 
 
-            setTimeout(update,10);
-
-
-        }
-
-
-        else{
-
-
-            counter.innerText = target;
-
-
-        }
-
-
-    }
+let count = 0;
 
 
 
-    update();
+function update(){
+
+
+const increment =
+target / speed;
+
+
+
+if(count < target){
+
+
+count += increment;
+
+
+counter.innerText =
+Math.ceil(count);
+
+
+
+setTimeout(update,10);
+
+
+
+}
+
+
+else{
+
+
+counter.innerText = target;
+
+
+}
+
+
+}
+
+
+
+update();
+
 
 
 }
@@ -199,41 +262,31 @@ const startCounter = (counter)=>{
 
 
 
-
-
-// Détection du scroll
-
-
-const observer = new IntersectionObserver((entries)=>{
+const observer =
+new IntersectionObserver((entries)=>{
 
 
 entries.forEach(entry=>{
 
 
-    if(entry.isIntersecting){
+if(entry.isIntersecting){
 
 
-        startCounter(entry.target);
+startCounter(entry.target);
 
 
-        observer.unobserve(entry.target);
+observer.unobserve(entry.target);
 
 
-    }
+}
 
 
 });
-
 
 
 },{
-
-
 threshold:0.5
-
-
 });
-
 
 
 
@@ -242,7 +295,7 @@ threshold:0.5
 counters.forEach(counter=>{
 
 
-    observer.observe(counter);
+observer.observe(counter);
 
 
 });
@@ -260,42 +313,35 @@ counters.forEach(counter=>{
 // ============================================
 
 
-
-const elements = document.querySelectorAll(
+const elements =
+document.querySelectorAll(
 ".stat-card, .why-card, .destination-card, .festival-card, .gallery-item"
 );
 
 
 
-
-
-const scrollObserver = new IntersectionObserver((items)=>{
+const scrollObserver =
+new IntersectionObserver((items)=>{
 
 
 items.forEach(item=>{
 
 
-    if(item.isIntersecting){
+if(item.isIntersecting){
 
 
-        item.target.classList.add("show");
+item.target.classList.add("show");
 
 
-    }
+}
 
 
 });
 
 
 },{
-
-
 threshold:0.15
-
-
 });
-
-
 
 
 
@@ -303,7 +349,7 @@ threshold:0.15
 elements.forEach(element=>{
 
 
-    scrollObserver.observe(element);
+scrollObserver.observe(element);
 
 
 });
@@ -317,34 +363,275 @@ elements.forEach(element=>{
 
 
 // ============================================
-// HEADER CHANGE AU SCROLL
+// HEADER AU SCROLL
 // ============================================
 
 
-
-const header = document.querySelector(".header");
+const header =
+document.querySelector(".header");
 
 
 
 window.addEventListener("scroll",()=>{
 
 
-    if(window.scrollY > 80){
+if(header){
 
 
-        header.classList.add("scrolled");
+if(window.scrollY > 80){
 
 
-    }
+header.classList.add("scrolled");
 
 
-    else{
+}
 
 
-        header.classList.remove("scrolled");
+else{
 
 
-    }
+header.classList.remove("scrolled");
+
+
+}
+
+
+}
+
 
 
 });
+
+
+
+
+
+
+
+
+
+// ============================================
+// RECHERCHE MENU PRINCIPAL
+// ============================================
+
+
+const searchBtn =
+document.querySelector(".search-btn");
+
+
+
+if(searchBtn){
+
+
+
+searchBtn.addEventListener("click",()=>{
+
+
+
+let searchBox =
+document.querySelector(".menu-search-box");
+
+
+
+
+
+if(!searchBox){
+
+
+
+searchBox =
+document.createElement("div");
+
+
+
+searchBox.className =
+"menu-search-box";
+
+
+
+searchBox.innerHTML = `
+
+
+<div class="search-container">
+
+
+<input 
+type="text"
+id="globalSearch"
+placeholder="Rechercher un site touristique...">
+
+
+
+<button class="close-search">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+
+
+<div id="globalResults"></div>
+
+
+</div>
+
+
+
+`;
+
+
+
+document.body.appendChild(searchBox);
+
+
+
+
+
+
+const input =
+document.getElementById("globalSearch");
+
+
+
+const results =
+document.getElementById("globalResults");
+
+
+
+
+
+input.addEventListener("keyup",()=>{
+
+
+
+const value =
+input.value.toLowerCase().trim();
+
+
+
+results.innerHTML="";
+
+
+
+if(value===""){
+
+return;
+
+}
+
+
+
+
+
+const resultats =
+sitesTouristiques.filter(site=>
+
+
+
+site.nom.toLowerCase().includes(value)
+
+||
+
+site.region.toLowerCase().includes(value)
+
+||
+
+site.type.toLowerCase().includes(value)
+
+
+
+);
+
+
+
+
+
+
+if(resultats.length===0){
+
+
+results.innerHTML = `
+
+<p>
+Aucun résultat trouvé
+</p>
+
+`;
+
+return;
+
+
+}
+
+
+
+
+
+resultats.forEach(site=>{
+
+
+
+results.innerHTML += `
+
+
+<div class="global-result">
+
+
+<h3>
+${site.nom}
+</h3>
+
+
+<p>
+📍 ${site.region}
+</p>
+
+
+<p>
+${site.description}
+</p>
+
+
+</div>
+
+
+`;
+
+
+
+});
+
+
+
+});
+
+
+
+
+
+
+
+const close =
+document.querySelector(".close-search");
+
+
+
+close.addEventListener("click",()=>{
+
+
+searchBox.remove();
+
+
+});
+
+
+
+}
+
+
+
+});
+
+
+
+}
